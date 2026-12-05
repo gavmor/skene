@@ -80,7 +80,7 @@ export function mount(html: string, mind: Mind, options: Partial<AgentLoopDeps> 
       );
     },
     quiet: async (ms = 200) => {
-      for (let seen = -1; seen !== turns.length; ) {
+      for (let seen = -1; seen !== turns.length;) {
         seen = turns.length;
         await sleep(ms);
       }

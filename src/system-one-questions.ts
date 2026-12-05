@@ -144,7 +144,7 @@ const scopeOf = (node: SceneNode): NodeId | undefined => node.relations.containe
 /** Every scope enclosing a node, nearest first. */
 function scopeChain(scene: Scene, node: SceneNode): NodeId[] {
   const chain: NodeId[] = [];
-  for (let key = scopeOf(node); key !== undefined && !chain.includes(key); ) {
+  for (let key = scopeOf(node); key !== undefined && !chain.includes(key);) {
     chain.push(key);
     const enclosing = scene.nodes[key];
     key = enclosing && scopeOf(enclosing);
