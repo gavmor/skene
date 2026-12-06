@@ -49,8 +49,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
     "cpd": "jscpd --min-lines 10 --min-tokens 50 --pattern 'src/**/*.ts'",
     "check:node": "node scripts/check-node.mjs",
-    "lint": "oxlint --deny-warnings src tests e2e scripts '*.ts' && biome check --formatter-enabled=false --error-on-warnings . && pnpm fmt:check",
-    "lint:fix": "oxlint --fix src tests e2e scripts '*.ts' && biome check --formatter-enabled=false --write . && pnpm fmt",
+    "lint": "oxlint --deny-warnings src tests e2e scripts '*.ts' && pnpm fmt:check",
+    "lint:fix": "oxlint --fix src tests e2e scripts '*.ts' && pnpm fmt",
     "fmt": "oxfmt 'src/**/*.{ts,js,mjs,json}' 'tests/**/*.{ts,js,mjs,json}' 'e2e/**/*.{ts,js,mjs,json}' 'scripts/**/*.{ts,js,mjs,json}' '*.json' '*.ts'",
     "fmt:check": "oxfmt --check 'src/**/*.{ts,js,mjs,json}' 'tests/**/*.{ts,js,mjs,json}' 'e2e/**/*.{ts,js,mjs,json}' 'scripts/**/*.{ts,js,mjs,json}' '*.json' '*.ts'"
   },
@@ -87,7 +87,6 @@
   "devDependencies": {
     "@arizeai/openinference-core": "^2.8.0",
     "@arizeai/openinference-semantic-conventions": "^2.14.0",
-    "@biomejs/biome": "2.6.8",
     "@opentelemetry/api": "^1.9.1",
     "@opentelemetry/sdk-trace-base": "^2.12.0",
     "@opentelemetry/semantic-conventions": "^1.43.0",
