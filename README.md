@@ -42,10 +42,19 @@ checks the tag against `package.json`, runs the gates, builds, and attaches
 |---|---|
 | `pnpm test` | Vitest (jsdom) |
 | `pnpm typecheck` | `tsc` over everything, plus `src` as Node resolves it (NodeNext) |
-| `pnpm lint` | Biome: lint + format check (`pnpm lint:fix` to apply) |
+| `pnpm lint` | Oxlint, Biome lint/assists and Oxfmt check (`pnpm lint:fix` to apply safe fixes and format) |
+| `pnpm fmt:check` / `pnpm fmt` | Check / apply Oxfmt formatting |
 | `pnpm cpd` | jscpd copy-paste detection |
 | `pnpm build` | emit `dist/` |
 | `pnpm probe` | live probe against a running System One server (not a gate) |
 
 Lefthook runs typecheck, lint, tests and cpd before every commit; CI runs the
 same, plus the build and `pnpm check:node`.
+
+The formatter uses Oxfmt with settings migrated from Biome. Formatting is scoped
+to the JavaScript, TypeScript and JSON files previously checked; HTML fixtures
+are excluded. Package and import sorting are not enabled in Oxfmt. Biome remains
+for its recommended lint rules, test overrides and organize-imports assist: the
+Oxlint correctness rules are an additional gate, not a proven equivalent. This
+is a transitional migration; removing Biome requires a rule-by-rule policy and
+assist review. Oxfmt can produce different layouts despite matching settings.
